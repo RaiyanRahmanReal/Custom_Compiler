@@ -1,0 +1,702 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Unused terminals:
+
+    ELSE
+    WHILE
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> INT ID LPAREN RPAREN LBRACE stmt_list RBRACE
+Rule 2     stmt_list -> stmt_list stmt
+Rule 3     stmt_list -> stmt
+Rule 4     stmt -> declaration
+Rule 5     stmt -> assignment
+Rule 6     stmt -> if_stmt
+Rule 7     stmt -> print_stmt
+Rule 8     declaration -> INT ID ASSIGN expression SEMI
+Rule 9     assignment -> ID ASSIGN expression SEMI
+Rule 10    if_stmt -> IF LPAREN condition RPAREN LBRACE stmt_list RBRACE
+Rule 11    print_stmt -> PRINT LPAREN ID RPAREN SEMI
+Rule 12    expression -> expression PLUS expression
+Rule 13    expression -> expression MINUS expression
+Rule 14    expression -> expression TIMES expression
+Rule 15    expression -> expression DIVIDE expression
+Rule 16    expression -> NUMBER
+Rule 17    expression -> ID
+Rule 18    condition -> ID GT NUMBER
+Rule 19    condition -> ID LT NUMBER
+
+Terminals, with rules where they appear
+
+ASSIGN               : 8 9
+DIVIDE               : 15
+ELSE                 : 
+GT                   : 18
+ID                   : 1 8 9 11 17 18 19
+IF                   : 10
+INT                  : 1 8
+LBRACE               : 1 10
+LPAREN               : 1 10 11
+LT                   : 19
+MINUS                : 13
+NUMBER               : 16 18 19
+PLUS                 : 12
+PRINT                : 11
+RBRACE               : 1 10
+RPAREN               : 1 10 11
+SEMI                 : 8 9 11
+TIMES                : 14
+WHILE                : 
+error                : 
+
+Nonterminals, with rules where they appear
+
+assignment           : 5
+condition            : 10
+declaration          : 4
+expression           : 8 9 12 12 13 13 14 14 15 15
+if_stmt              : 6
+print_stmt           : 7
+program              : 0
+stmt                 : 2 3
+stmt_list            : 1 2 10
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . INT ID LPAREN RPAREN LBRACE stmt_list RBRACE
+
+    INT             shift and go to state 2
+
+    program                        shift and go to state 1
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> INT . ID LPAREN RPAREN LBRACE stmt_list RBRACE
+
+    ID              shift and go to state 3
+
+
+state 3
+
+    (1) program -> INT ID . LPAREN RPAREN LBRACE stmt_list RBRACE
+
+    LPAREN          shift and go to state 4
+
+
+state 4
+
+    (1) program -> INT ID LPAREN . RPAREN LBRACE stmt_list RBRACE
+
+    RPAREN          shift and go to state 5
+
+
+state 5
+
+    (1) program -> INT ID LPAREN RPAREN . LBRACE stmt_list RBRACE
+
+    LBRACE          shift and go to state 6
+
+
+state 6
+
+    (1) program -> INT ID LPAREN RPAREN LBRACE . stmt_list RBRACE
+    (2) stmt_list -> . stmt_list stmt
+    (3) stmt_list -> . stmt
+    (4) stmt -> . declaration
+    (5) stmt -> . assignment
+    (6) stmt -> . if_stmt
+    (7) stmt -> . print_stmt
+    (8) declaration -> . INT ID ASSIGN expression SEMI
+    (9) assignment -> . ID ASSIGN expression SEMI
+    (10) if_stmt -> . IF LPAREN condition RPAREN LBRACE stmt_list RBRACE
+    (11) print_stmt -> . PRINT LPAREN ID RPAREN SEMI
+
+    INT             shift and go to state 7
+    ID              shift and go to state 8
+    IF              shift and go to state 15
+    PRINT           shift and go to state 16
+
+    stmt_list                      shift and go to state 9
+    stmt                           shift and go to state 10
+    declaration                    shift and go to state 11
+    assignment                     shift and go to state 12
+    if_stmt                        shift and go to state 13
+    print_stmt                     shift and go to state 14
+
+state 7
+
+    (8) declaration -> INT . ID ASSIGN expression SEMI
+
+    ID              shift and go to state 17
+
+
+state 8
+
+    (9) assignment -> ID . ASSIGN expression SEMI
+
+    ASSIGN          shift and go to state 18
+
+
+state 9
+
+    (1) program -> INT ID LPAREN RPAREN LBRACE stmt_list . RBRACE
+    (2) stmt_list -> stmt_list . stmt
+    (4) stmt -> . declaration
+    (5) stmt -> . assignment
+    (6) stmt -> . if_stmt
+    (7) stmt -> . print_stmt
+    (8) declaration -> . INT ID ASSIGN expression SEMI
+    (9) assignment -> . ID ASSIGN expression SEMI
+    (10) if_stmt -> . IF LPAREN condition RPAREN LBRACE stmt_list RBRACE
+    (11) print_stmt -> . PRINT LPAREN ID RPAREN SEMI
+
+    RBRACE          shift and go to state 19
+    INT             shift and go to state 7
+    ID              shift and go to state 8
+    IF              shift and go to state 15
+    PRINT           shift and go to state 16
+
+    stmt                           shift and go to state 20
+    declaration                    shift and go to state 11
+    assignment                     shift and go to state 12
+    if_stmt                        shift and go to state 13
+    print_stmt                     shift and go to state 14
+
+state 10
+
+    (3) stmt_list -> stmt .
+
+    RBRACE          reduce using rule 3 (stmt_list -> stmt .)
+    INT             reduce using rule 3 (stmt_list -> stmt .)
+    ID              reduce using rule 3 (stmt_list -> stmt .)
+    IF              reduce using rule 3 (stmt_list -> stmt .)
+    PRINT           reduce using rule 3 (stmt_list -> stmt .)
+
+
+state 11
+
+    (4) stmt -> declaration .
+
+    RBRACE          reduce using rule 4 (stmt -> declaration .)
+    INT             reduce using rule 4 (stmt -> declaration .)
+    ID              reduce using rule 4 (stmt -> declaration .)
+    IF              reduce using rule 4 (stmt -> declaration .)
+    PRINT           reduce using rule 4 (stmt -> declaration .)
+
+
+state 12
+
+    (5) stmt -> assignment .
+
+    RBRACE          reduce using rule 5 (stmt -> assignment .)
+    INT             reduce using rule 5 (stmt -> assignment .)
+    ID              reduce using rule 5 (stmt -> assignment .)
+    IF              reduce using rule 5 (stmt -> assignment .)
+    PRINT           reduce using rule 5 (stmt -> assignment .)
+
+
+state 13
+
+    (6) stmt -> if_stmt .
+
+    RBRACE          reduce using rule 6 (stmt -> if_stmt .)
+    INT             reduce using rule 6 (stmt -> if_stmt .)
+    ID              reduce using rule 6 (stmt -> if_stmt .)
+    IF              reduce using rule 6 (stmt -> if_stmt .)
+    PRINT           reduce using rule 6 (stmt -> if_stmt .)
+
+
+state 14
+
+    (7) stmt -> print_stmt .
+
+    RBRACE          reduce using rule 7 (stmt -> print_stmt .)
+    INT             reduce using rule 7 (stmt -> print_stmt .)
+    ID              reduce using rule 7 (stmt -> print_stmt .)
+    IF              reduce using rule 7 (stmt -> print_stmt .)
+    PRINT           reduce using rule 7 (stmt -> print_stmt .)
+
+
+state 15
+
+    (10) if_stmt -> IF . LPAREN condition RPAREN LBRACE stmt_list RBRACE
+
+    LPAREN          shift and go to state 21
+
+
+state 16
+
+    (11) print_stmt -> PRINT . LPAREN ID RPAREN SEMI
+
+    LPAREN          shift and go to state 22
+
+
+state 17
+
+    (8) declaration -> INT ID . ASSIGN expression SEMI
+
+    ASSIGN          shift and go to state 23
+
+
+state 18
+
+    (9) assignment -> ID ASSIGN . expression SEMI
+    (12) expression -> . expression PLUS expression
+    (13) expression -> . expression MINUS expression
+    (14) expression -> . expression TIMES expression
+    (15) expression -> . expression DIVIDE expression
+    (16) expression -> . NUMBER
+    (17) expression -> . ID
+
+    NUMBER          shift and go to state 26
+    ID              shift and go to state 24
+
+    expression                     shift and go to state 25
+
+state 19
+
+    (1) program -> INT ID LPAREN RPAREN LBRACE stmt_list RBRACE .
+
+    $end            reduce using rule 1 (program -> INT ID LPAREN RPAREN LBRACE stmt_list RBRACE .)
+
+
+state 20
+
+    (2) stmt_list -> stmt_list stmt .
+
+    RBRACE          reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    INT             reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    ID              reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    IF              reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    PRINT           reduce using rule 2 (stmt_list -> stmt_list stmt .)
+
+
+state 21
+
+    (10) if_stmt -> IF LPAREN . condition RPAREN LBRACE stmt_list RBRACE
+    (18) condition -> . ID GT NUMBER
+    (19) condition -> . ID LT NUMBER
+
+    ID              shift and go to state 28
+
+    condition                      shift and go to state 27
+
+state 22
+
+    (11) print_stmt -> PRINT LPAREN . ID RPAREN SEMI
+
+    ID              shift and go to state 29
+
+
+state 23
+
+    (8) declaration -> INT ID ASSIGN . expression SEMI
+    (12) expression -> . expression PLUS expression
+    (13) expression -> . expression MINUS expression
+    (14) expression -> . expression TIMES expression
+    (15) expression -> . expression DIVIDE expression
+    (16) expression -> . NUMBER
+    (17) expression -> . ID
+
+    NUMBER          shift and go to state 26
+    ID              shift and go to state 24
+
+    expression                     shift and go to state 30
+
+state 24
+
+    (17) expression -> ID .
+
+    SEMI            reduce using rule 17 (expression -> ID .)
+    PLUS            reduce using rule 17 (expression -> ID .)
+    MINUS           reduce using rule 17 (expression -> ID .)
+    TIMES           reduce using rule 17 (expression -> ID .)
+    DIVIDE          reduce using rule 17 (expression -> ID .)
+
+
+state 25
+
+    (9) assignment -> ID ASSIGN expression . SEMI
+    (12) expression -> expression . PLUS expression
+    (13) expression -> expression . MINUS expression
+    (14) expression -> expression . TIMES expression
+    (15) expression -> expression . DIVIDE expression
+
+    SEMI            shift and go to state 31
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    TIMES           shift and go to state 34
+    DIVIDE          shift and go to state 35
+
+
+state 26
+
+    (16) expression -> NUMBER .
+
+    SEMI            reduce using rule 16 (expression -> NUMBER .)
+    PLUS            reduce using rule 16 (expression -> NUMBER .)
+    MINUS           reduce using rule 16 (expression -> NUMBER .)
+    TIMES           reduce using rule 16 (expression -> NUMBER .)
+    DIVIDE          reduce using rule 16 (expression -> NUMBER .)
+
+
+state 27
+
+    (10) if_stmt -> IF LPAREN condition . RPAREN LBRACE stmt_list RBRACE
+
+    RPAREN          shift and go to state 36
+
+
+state 28
+
+    (18) condition -> ID . GT NUMBER
+    (19) condition -> ID . LT NUMBER
+
+    GT              shift and go to state 37
+    LT              shift and go to state 38
+
+
+state 29
+
+    (11) print_stmt -> PRINT LPAREN ID . RPAREN SEMI
+
+    RPAREN          shift and go to state 39
+
+
+state 30
+
+    (8) declaration -> INT ID ASSIGN expression . SEMI
+    (12) expression -> expression . PLUS expression
+    (13) expression -> expression . MINUS expression
+    (14) expression -> expression . TIMES expression
+    (15) expression -> expression . DIVIDE expression
+
+    SEMI            shift and go to state 40
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    TIMES           shift and go to state 34
+    DIVIDE          shift and go to state 35
+
+
+state 31
+
+    (9) assignment -> ID ASSIGN expression SEMI .
+
+    RBRACE          reduce using rule 9 (assignment -> ID ASSIGN expression SEMI .)
+    INT             reduce using rule 9 (assignment -> ID ASSIGN expression SEMI .)
+    ID              reduce using rule 9 (assignment -> ID ASSIGN expression SEMI .)
+    IF              reduce using rule 9 (assignment -> ID ASSIGN expression SEMI .)
+    PRINT           reduce using rule 9 (assignment -> ID ASSIGN expression SEMI .)
+
+
+state 32
+
+    (12) expression -> expression PLUS . expression
+    (12) expression -> . expression PLUS expression
+    (13) expression -> . expression MINUS expression
+    (14) expression -> . expression TIMES expression
+    (15) expression -> . expression DIVIDE expression
+    (16) expression -> . NUMBER
+    (17) expression -> . ID
+
+    NUMBER          shift and go to state 26
+    ID              shift and go to state 24
+
+    expression                     shift and go to state 41
+
+state 33
+
+    (13) expression -> expression MINUS . expression
+    (12) expression -> . expression PLUS expression
+    (13) expression -> . expression MINUS expression
+    (14) expression -> . expression TIMES expression
+    (15) expression -> . expression DIVIDE expression
+    (16) expression -> . NUMBER
+    (17) expression -> . ID
+
+    NUMBER          shift and go to state 26
+    ID              shift and go to state 24
+
+    expression                     shift and go to state 42
+
+state 34
+
+    (14) expression -> expression TIMES . expression
+    (12) expression -> . expression PLUS expression
+    (13) expression -> . expression MINUS expression
+    (14) expression -> . expression TIMES expression
+    (15) expression -> . expression DIVIDE expression
+    (16) expression -> . NUMBER
+    (17) expression -> . ID
+
+    NUMBER          shift and go to state 26
+    ID              shift and go to state 24
+
+    expression                     shift and go to state 43
+
+state 35
+
+    (15) expression -> expression DIVIDE . expression
+    (12) expression -> . expression PLUS expression
+    (13) expression -> . expression MINUS expression
+    (14) expression -> . expression TIMES expression
+    (15) expression -> . expression DIVIDE expression
+    (16) expression -> . NUMBER
+    (17) expression -> . ID
+
+    NUMBER          shift and go to state 26
+    ID              shift and go to state 24
+
+    expression                     shift and go to state 44
+
+state 36
+
+    (10) if_stmt -> IF LPAREN condition RPAREN . LBRACE stmt_list RBRACE
+
+    LBRACE          shift and go to state 45
+
+
+state 37
+
+    (18) condition -> ID GT . NUMBER
+
+    NUMBER          shift and go to state 46
+
+
+state 38
+
+    (19) condition -> ID LT . NUMBER
+
+    NUMBER          shift and go to state 47
+
+
+state 39
+
+    (11) print_stmt -> PRINT LPAREN ID RPAREN . SEMI
+
+    SEMI            shift and go to state 48
+
+
+state 40
+
+    (8) declaration -> INT ID ASSIGN expression SEMI .
+
+    RBRACE          reduce using rule 8 (declaration -> INT ID ASSIGN expression SEMI .)
+    INT             reduce using rule 8 (declaration -> INT ID ASSIGN expression SEMI .)
+    ID              reduce using rule 8 (declaration -> INT ID ASSIGN expression SEMI .)
+    IF              reduce using rule 8 (declaration -> INT ID ASSIGN expression SEMI .)
+    PRINT           reduce using rule 8 (declaration -> INT ID ASSIGN expression SEMI .)
+
+
+state 41
+
+    (12) expression -> expression PLUS expression .
+    (12) expression -> expression . PLUS expression
+    (13) expression -> expression . MINUS expression
+    (14) expression -> expression . TIMES expression
+    (15) expression -> expression . DIVIDE expression
+
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+    SEMI            reduce using rule 12 (expression -> expression PLUS expression .)
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    TIMES           shift and go to state 34
+    DIVIDE          shift and go to state 35
+
+  ! PLUS            [ reduce using rule 12 (expression -> expression PLUS expression .) ]
+  ! MINUS           [ reduce using rule 12 (expression -> expression PLUS expression .) ]
+  ! TIMES           [ reduce using rule 12 (expression -> expression PLUS expression .) ]
+  ! DIVIDE          [ reduce using rule 12 (expression -> expression PLUS expression .) ]
+
+
+state 42
+
+    (13) expression -> expression MINUS expression .
+    (12) expression -> expression . PLUS expression
+    (13) expression -> expression . MINUS expression
+    (14) expression -> expression . TIMES expression
+    (15) expression -> expression . DIVIDE expression
+
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+    SEMI            reduce using rule 13 (expression -> expression MINUS expression .)
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    TIMES           shift and go to state 34
+    DIVIDE          shift and go to state 35
+
+  ! PLUS            [ reduce using rule 13 (expression -> expression MINUS expression .) ]
+  ! MINUS           [ reduce using rule 13 (expression -> expression MINUS expression .) ]
+  ! TIMES           [ reduce using rule 13 (expression -> expression MINUS expression .) ]
+  ! DIVIDE          [ reduce using rule 13 (expression -> expression MINUS expression .) ]
+
+
+state 43
+
+    (14) expression -> expression TIMES expression .
+    (12) expression -> expression . PLUS expression
+    (13) expression -> expression . MINUS expression
+    (14) expression -> expression . TIMES expression
+    (15) expression -> expression . DIVIDE expression
+
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+    SEMI            reduce using rule 14 (expression -> expression TIMES expression .)
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    TIMES           shift and go to state 34
+    DIVIDE          shift and go to state 35
+
+  ! PLUS            [ reduce using rule 14 (expression -> expression TIMES expression .) ]
+  ! MINUS           [ reduce using rule 14 (expression -> expression TIMES expression .) ]
+  ! TIMES           [ reduce using rule 14 (expression -> expression TIMES expression .) ]
+  ! DIVIDE          [ reduce using rule 14 (expression -> expression TIMES expression .) ]
+
+
+state 44
+
+    (15) expression -> expression DIVIDE expression .
+    (12) expression -> expression . PLUS expression
+    (13) expression -> expression . MINUS expression
+    (14) expression -> expression . TIMES expression
+    (15) expression -> expression . DIVIDE expression
+
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+    SEMI            reduce using rule 15 (expression -> expression DIVIDE expression .)
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    TIMES           shift and go to state 34
+    DIVIDE          shift and go to state 35
+
+  ! PLUS            [ reduce using rule 15 (expression -> expression DIVIDE expression .) ]
+  ! MINUS           [ reduce using rule 15 (expression -> expression DIVIDE expression .) ]
+  ! TIMES           [ reduce using rule 15 (expression -> expression DIVIDE expression .) ]
+  ! DIVIDE          [ reduce using rule 15 (expression -> expression DIVIDE expression .) ]
+
+
+state 45
+
+    (10) if_stmt -> IF LPAREN condition RPAREN LBRACE . stmt_list RBRACE
+    (2) stmt_list -> . stmt_list stmt
+    (3) stmt_list -> . stmt
+    (4) stmt -> . declaration
+    (5) stmt -> . assignment
+    (6) stmt -> . if_stmt
+    (7) stmt -> . print_stmt
+    (8) declaration -> . INT ID ASSIGN expression SEMI
+    (9) assignment -> . ID ASSIGN expression SEMI
+    (10) if_stmt -> . IF LPAREN condition RPAREN LBRACE stmt_list RBRACE
+    (11) print_stmt -> . PRINT LPAREN ID RPAREN SEMI
+
+    INT             shift and go to state 7
+    ID              shift and go to state 8
+    IF              shift and go to state 15
+    PRINT           shift and go to state 16
+
+    stmt_list                      shift and go to state 49
+    stmt                           shift and go to state 10
+    declaration                    shift and go to state 11
+    assignment                     shift and go to state 12
+    if_stmt                        shift and go to state 13
+    print_stmt                     shift and go to state 14
+
+state 46
+
+    (18) condition -> ID GT NUMBER .
+
+    RPAREN          reduce using rule 18 (condition -> ID GT NUMBER .)
+
+
+state 47
+
+    (19) condition -> ID LT NUMBER .
+
+    RPAREN          reduce using rule 19 (condition -> ID LT NUMBER .)
+
+
+state 48
+
+    (11) print_stmt -> PRINT LPAREN ID RPAREN SEMI .
+
+    RBRACE          reduce using rule 11 (print_stmt -> PRINT LPAREN ID RPAREN SEMI .)
+    INT             reduce using rule 11 (print_stmt -> PRINT LPAREN ID RPAREN SEMI .)
+    ID              reduce using rule 11 (print_stmt -> PRINT LPAREN ID RPAREN SEMI .)
+    IF              reduce using rule 11 (print_stmt -> PRINT LPAREN ID RPAREN SEMI .)
+    PRINT           reduce using rule 11 (print_stmt -> PRINT LPAREN ID RPAREN SEMI .)
+
+
+state 49
+
+    (10) if_stmt -> IF LPAREN condition RPAREN LBRACE stmt_list . RBRACE
+    (2) stmt_list -> stmt_list . stmt
+    (4) stmt -> . declaration
+    (5) stmt -> . assignment
+    (6) stmt -> . if_stmt
+    (7) stmt -> . print_stmt
+    (8) declaration -> . INT ID ASSIGN expression SEMI
+    (9) assignment -> . ID ASSIGN expression SEMI
+    (10) if_stmt -> . IF LPAREN condition RPAREN LBRACE stmt_list RBRACE
+    (11) print_stmt -> . PRINT LPAREN ID RPAREN SEMI
+
+    RBRACE          shift and go to state 50
+    INT             shift and go to state 7
+    ID              shift and go to state 8
+    IF              shift and go to state 15
+    PRINT           shift and go to state 16
+
+    stmt                           shift and go to state 20
+    declaration                    shift and go to state 11
+    assignment                     shift and go to state 12
+    if_stmt                        shift and go to state 13
+    print_stmt                     shift and go to state 14
+
+state 50
+
+    (10) if_stmt -> IF LPAREN condition RPAREN LBRACE stmt_list RBRACE .
+
+    RBRACE          reduce using rule 10 (if_stmt -> IF LPAREN condition RPAREN LBRACE stmt_list RBRACE .)
+    INT             reduce using rule 10 (if_stmt -> IF LPAREN condition RPAREN LBRACE stmt_list RBRACE .)
+    ID              reduce using rule 10 (if_stmt -> IF LPAREN condition RPAREN LBRACE stmt_list RBRACE .)
+    IF              reduce using rule 10 (if_stmt -> IF LPAREN condition RPAREN LBRACE stmt_list RBRACE .)
+    PRINT           reduce using rule 10 (if_stmt -> IF LPAREN condition RPAREN LBRACE stmt_list RBRACE .)
+
+WARNING: 
+WARNING: Conflicts:
+WARNING: 
+WARNING: shift/reduce conflict for PLUS in state 41 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 41 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 41 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 41 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 42 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 42 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 42 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 42 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 43 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 43 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 43 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 43 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 44 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 44 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 44 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 44 resolved as shift
